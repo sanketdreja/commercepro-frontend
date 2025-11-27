@@ -1,16 +1,95 @@
-# React + Vite
+# 🛒 CommercePro — React + Tailwind + daisyUI E-Commerce Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+CommercePro is a **production-style e-commerce frontend** built with:
 
-Currently, two official plugins are available:
+- **React 18**
+- **React Router v6**
+- **Tailwind CSS + daisyUI**
+- **Context + useReducer** (Cart + Auth)
+- **Role-based Admin Dashboard**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+It’s designed to look and behave like a real enterprise storefront + admin tool, not just a demo.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Features
 
-## Expanding the ESLint configuration
+### 🛍 Storefront
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Product catalog using **daisyUI cards**
+- 🔍 **Search** by name/category
+- 🏷 **Category filter**
+- Product details page `/products/:id`
+- Add to cart from list or detail page
+
+### 🧺 Cart
+
+- Global cart using **React Context + useReducer**
+- Add / remove items, update quantity
+- Cart summary with count + subtotal
+- Navbar shows `Cart (N)` + total amount with daisyUI badges
+
+### 🔐 Auth & Roles
+
+- **Mock login** with email:
+  - Email containing `admin` → `role = "admin"`
+  - Anything else → `role = "user"`
+- `AuthContext` exposes:
+  - `user`, `isAuthenticated`, `isAdmin`, `login`, `logout`
+- Protected routes:
+  - `/cart` → requires any logged in user
+  - `/admin` → requires admin role
+- Redirect back to originally requested page after login
+
+### 🧑‍💼 Admin Dashboard
+
+- Catalog seeded from `data/products.js`
+- **AdminProductTable**:
+  - View all products
+  - Toggle stock status (In stock / Out of stock)
+  - See price + rating in a compact daisyUI table
+  - Edit / Delete buttons per row
+- **AdminProductForm**:
+  - Create / edit product (name, category, price, currency, stock, badge)
+  - In-memory **CRUD** for products
+  - New products get generated IDs and can be edited/deleted like seeded ones
+
+---
+
+## 🧱 Tech Stack & Architecture
+
+- **UI:** React 18, Tailwind CSS, daisyUI
+- **Routing:** React Router v6
+- **State Management:**
+  - `CartContext` + `useReducer`
+  - `AuthContext` + `useReducer`
+- **Patterns:**
+  - Context Provider pattern
+  - ProtectedRoute components: `RequireAuth`, `RequireAdmin`
+  - Derived state (total items, subtotal)
+- **Structure:**
+
+```bash
+src/
+  components/
+    Navbar.jsx
+    Footer.jsx
+    ProductCard.jsx
+    AdminProductTable.jsx
+    AdminProductForm.jsx
+    ProtectedRoutes.jsx
+  context/
+    CartContext.jsx
+    AuthContext.jsx
+  data/
+    products.js
+  pages/
+    StorePage.jsx
+    ProductDetailsPage.jsx
+    CartPage.jsx
+    AdminPage.jsx
+    LoginPage.jsx
+    NotFoundPage.jsx
+  App.jsx
+  main.jsx
+  index.css
